@@ -1,11 +1,10 @@
 const apiJawabanUrl = "https://api.ganeshaoperationexpert.com/buku-sakti/mobile/v2/simpan-jawaban-bundel/lateks";
-const apiSoalUrl = "https://api.ganeshaoperationexpert.com/buku-sakti/mobile/v2/soal/bundel/114588/04.21";
+const apiSoalUrl = "https://api.ganeshaoperationexpert.com/buku-sakti/mobile/v2/soal/bundel/114667/10.14.09.02";
 
 const apiKey = "8771a125-eb2c-420c-bc1d-57015056bd24a";
 
 let nomorSoalSiswa = 1; // Mulai dari nomor soal yang diinginkan
 
-// Fungsi untuk mengambil soal
 async function ambilSoal() {
     try {
         const response = await fetch(apiSoalUrl, {
@@ -18,13 +17,11 @@ async function ambilSoal() {
 
         if (response.ok) {
             const data = await response.json();
-            console.log("Data yang diterima dari API:", JSON.stringify(data, null, 2)); // Menampilkan data
+            console.log("Data yang diterima dari API:", JSON.stringify(data, null, 2));
 
-            // Memastikan bahwa data yang diterima adalah objek dan memiliki array soal
             if (data.meta && data.meta.code === 200 && Array.isArray(data.data)) {
                 const soalDanJawaban = [];
 
-                // Loop melalui semua soal dan ambil jawaban yang benar
                 for (const item of data.data) {
                     const opsiJawaban = item.opsi.opsi;
                     soalDanJawaban.push({
@@ -34,7 +31,7 @@ async function ambilSoal() {
                     });
                 }
 
-                return soalDanJawaban; // Mengembalikan array soal dan jawaban
+                return soalDanJawaban;
             } else {
                 throw new Error("Data tidak dalam format yang diharapkan");
             }
@@ -46,31 +43,29 @@ async function ambilSoal() {
     }
 }
 
-// Fungsi untuk mencari jawaban benar dari opsi
 function cariJawabanBenar(opsiJawaban) {
     if (!opsiJawaban || !Array.isArray(opsiJawaban)) {
         console.warn("Opsi tidak ditemukan");
-        return ''; // Kembali jika tidak ada opsi
+        return '';
     }
 
     for (const opsi of opsiJawaban) {
-        const key = Object.keys(opsi)[0]; // Mendapatkan kunci (A, B, C, D, E)
-        const value = opsi[key]; // Mengambil nilai dari opsi
+        const key = Object.keys(opsi)[0];
+        const value = opsi[key];
 
         if (value.bobot === 100) {
-            return key; // Menyimpan jawaban benar
+            return key;
         }
     }
-    return ''; // Kembali jika tidak ada jawaban benar
+    return '';
 }
 
-// Fungsi untuk mengirim jawaban
 async function kirimJawaban(jawaban, nomorSoal, soalId) {
     const data = {
-        no_register: "050820011701",
+        no_register: "249985836960",
         tahun_ajaran: "2024/2025",
-        kode_paket: "LATEKS-00905",
-        id_kelompok_ujian: 36,
+        kode_paket: "LATEKS-00906",
+        id_kelompok_ujian: 51,
         id_soal: soalId,
         nomor_soal_siswa: nomorSoal,
         tipe_soal: "PGB",
@@ -98,21 +93,18 @@ async function kirimJawaban(jawaban, nomorSoal, soalId) {
     }
 }
 
-// Fungsi utama untuk mengirim semua jawaban
 async function kirimSemuaJawaban() {
-    const soalDanJawaban = await ambilSoal(); // Ambil soal dan jawaban
+    const soalDanJawaban = await ambilSoal();
 
-    // Periksa apakah soalDanJawaban valid
     if (!soalDanJawaban || !Array.isArray(soalDanJawaban)) {
         console.error("Tidak ada soal yang ditemukan untuk dikirim.");
-        return; // Keluar jika tidak ada soal
+        return;
     }
 
     for (const soal of soalDanJawaban) {
         await kirimJawaban(soal.jawaban, nomorSoalSiswa, soal.id_soal);
-        nomorSoalSiswa++; // Increment nomor soal siswa
+        nomorSoalSiswa++;
     }
 }
 
-// Jalankan fungsi untuk mengirim semua jawaban
 kirimSemuaJawaban();

@@ -1,0 +1,86 @@
+[
+  {
+    "id_bundel": 114557,
+    "nama_kelompok_ujian": "BAHASA INDONESIA",
+    "singkatan": "IND"
+  },
+  {
+    "id_bundel": 114595,
+    "nama_kelompok_ujian": "BAHASA INGGRIS",
+    "singkatan": "ING"
+  },
+  {
+    "id_bundel": 114630,
+    "nama_kelompok_ujian": "BAHASA INGGRIS TINGKAT LANJUT",
+    "singkatan": "INGLAN"
+  },
+  {
+    "id_bundel": 114588,
+    "nama_kelompok_ujian": "BIOLOGI",
+    "singkatan": "BIO"
+  },
+  {
+    "id_bundel": 114679,
+    "nama_kelompok_ujian": "EKONOMI",
+    "singkatan": "EKO"
+  },
+  {
+    "id_bundel": 114570,
+    "nama_kelompok_ujian": "FISIKA",
+    "singkatan": "FIS"
+  },
+  {
+    "id_bundel": 114674,
+    "nama_kelompok_ujian": "GEOGRAFI",
+    "singkatan": "GEO"
+  },
+  {
+    "id_bundel": 114682,
+    "nama_kelompok_ujian": "INFORMATIKA",
+    "singkatan": "INF"
+  },
+  {
+    "id_bundel": 114264,
+    "nama_kelompok_ujian": "KEMAMPUAN PENALARAN UMUM",
+    "singkatan": "KPU"
+  },
+  {
+    "id_bundel": 114576,
+    "nama_kelompok_ujian": "KIMIA",
+    "singkatan": "KIMIA"
+  },
+  {
+    "id_bundel": 114292,
+    "nama_kelompok_ujian": "Kemampuan Memahami Bacaan dan Menulis",
+    "singkatan": "PMM"
+  },
+  {
+    "id_bundel": 114294,
+    "nama_kelompok_ujian": "LITERASI DALAM BAHASA INDONESIA",
+    "singkatan": "LBI"
+  },
+  {
+    "id_bundel": 114320,
+    "nama_kelompok_ujian": "LITERASI DALAM BAHASA INGGRIS",
+    "singkatan": "LBING"
+  },
+  {
+    "id_bundel": 114295,
+    "nama_kelompok_ujian": "PENGETAHUAN KUANTITATIF",
+    "singkatan": "PK"
+  },
+  {
+    "id_bundel": 114612,
+    "nama_kelompok_ujian": "SEJARAH",
+    "singkatan": "SEJ"
+  },
+  {
+    "id_bundel": 114667,
+    "nama_kelompok_ujian": "SOSIOLOGI",
+    "singkatan": "SOS"
+  },
+  {
+    "x-api-key": "8771a125-eb2c-420c-bc1d-57015056bd24a",
+    "kode bab bisa dilihat diaplikasi goexpert": "kode_bab: 05.14.01"
+  }
+]
