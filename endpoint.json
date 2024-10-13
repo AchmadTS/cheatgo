@@ -1,0 +1,55 @@
+{
+  "tobk": {
+    "url": "https://api.ganeshaoperationexpert.com/tobk/mobile/v1/tobk/soal",
+    "http-method": "POST",
+    "required": {
+      "kode_paket": "TO-03662",
+      "urutan": 1,
+      "no_register": "060802011601"
+    }
+  },
+
+
+  "buku_sakti": {
+    "url": "https://api.ganeshaoperationexpert.com/buku-sakti/mobile/v2/soal/bundel/114588/04.21",
+    "http-method": "GET",
+
+    "save-soal": {
+      "url": "https://api.ganeshaoperationexpert.com/buku-sakti/mobile/v2/simpan-jawaban-bundel/lateks",
+      "http-method": "POST",
+      "required": {
+        "no_register": "050820011701",
+        "tahun_ajaran": "2024/2025",
+        "kode_paket": "LATEKS-00905",
+        "id_kelompok_ujian": 36,
+        "id_soal": "soalId (VARIABEL)",
+        "nomor_soal_siswa": "nomorSoal (VARIABEL)",
+        "tipe_soal": "PGB",
+        "jawaban_siswa": "jawaban (VARIABEL)",
+        "is_ragu": false
+      }
+    }
+  },
+
+
+  "soal_koding": {
+    "url": "https://api.ganeshaoperationexpert.com/buku-sakti/mobile/v2/soal/bundel/116840",
+    "http-method": "GET",
+
+    "save-soal": {
+      "url": "https://api.ganeshaoperationexpert.com/buku-sakti/mobile/v2/simpan-jawaban-bundel/soal-koding",
+      "http-method": "POST",
+      "required": {
+        "no_register": "249985836960",
+        "tahun_ajaran": "2024/2025",
+        "kode_paket": "PASKOD-01590",
+        "id_kelompok_ujian": 36,
+        "id_soal": "soalId (VARIABEL)",
+        "nomor_soal_siswa": "nomorSoal (VARIABEL)",
+        "tipe_soal": "PGB",
+        "jawaban_siswa": "jawaban (VARIABEL)",
+        "is_ragu": false
+      }
+    }
+  }
+}
