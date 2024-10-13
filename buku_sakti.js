@@ -24,6 +24,10 @@ async function ambilSoal() {
 
                 for (const item of data.data) {
                     const opsiJawaban = item.opsi.opsi;
+                    if (item.tipe_soal === "PBM" || item.tipe_soal === "ESSAY" || item.tipe_soal === "PBT") {
+                        console.log(`Melewati soal no ${item.nomor_soal} dengan tipe ${item.tipe_soal}`);
+                        continue;
+                    }
                     soalDanJawaban.push({
                         id_soal: item.id_soal,
                         nomor_soal: item.nomor_soal,
