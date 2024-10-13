@@ -1,5 +1,5 @@
 const apiJawabanUrl = "https://api.ganeshaoperationexpert.com/buku-sakti/mobile/v2/simpan-jawaban-bundel/lateks";
-const apiSoalUrl = "https://api.ganeshaoperationexpert.com/buku-sakti/mobile/v2/soal/bundel/114588/04.12.08";
+const apiSoalUrl = "https://api.ganeshaoperationexpert.com/buku-sakti/mobile/v2/soal/bundel/114294/06.01.31";
 
 const apiKey = "8771a125-eb2c-420c-bc1d-57015056bd24a";
 
@@ -17,22 +17,25 @@ async function ambilSoal() {
 
         if (response.ok) {
             const data = await response.json();
-            console.log("Data yang diterima dari API:", JSON.stringify(data, null, 2));
+            // console.log("Data yang diterima dari API:", JSON.stringify(data, null, 2));
 
             if (data.meta && data.meta.code === 200 && Array.isArray(data.data)) {
                 const soalDanJawaban = [];
 
                 for (const item of data.data) {
                     const opsiJawaban = item.opsi.opsi;
-                    if (item.tipe_soal === "PBM" || item.tipe_soal === "ESSAY" || item.tipe_soal === "PBT") {
+                    if (item.tipe_soal === "PBM" || item.tipe_soal === "ESSAY" || item.tipe_soal === "PBT" || item.tipe_soal === "PBK") {
                         console.log(`Melewati soal no ${item.nomor_soal} dengan tipe ${item.tipe_soal}`);
                         continue;
                     }
-                    soalDanJawaban.push({
-                        id_soal: item.id_soal,
-                        nomor_soal: item.nomor_soal,
-                        jawaban: cariJawabanBenar(opsiJawaban)
-                    });
+
+                    if (item.tipe_soal === "PGB") {
+                        soalDanJawaban.push({
+                            id_soal: item.id_soal,
+                            nomor_soal: item.nomor_soal,
+                            jawaban: cariJawabanBenar(opsiJawaban)
+                        });
+                    }
                 }
 
                 return soalDanJawaban;
@@ -66,10 +69,10 @@ function cariJawabanBenar(opsiJawaban) {
 
 async function kirimJawaban(jawaban, nomorSoal, soalId) {
     const data = {
-        no_register: "050820011701",
+        no_register: "249985836960",
         tahun_ajaran: "2024/2025",
-        kode_paket: "LATEKS-00905",
-        id_kelompok_ujian: 36,
+        kode_paket: "LATEKS-00914",
+        id_kelompok_ujian: 109,
         id_soal: soalId,
         nomor_soal_siswa: nomorSoal,
         tipe_soal: "PGB",

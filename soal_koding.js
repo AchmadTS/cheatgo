@@ -1,8 +1,8 @@
 const apiJawabanUrl = "https://api.ganeshaoperationexpert.com/buku-sakti/mobile/v2/simpan-jawaban-bundel/soal-koding";
-const apiSoalUrl = "https://api.ganeshaoperationexpert.com/buku-sakti/mobile/v2/soal/bundel/119437";
+const apiSoalUrl = "https://api.ganeshaoperationexpert.com/buku-sakti/mobile/v2/soal/bundel/116357";
 const apiKey = "8771a125-eb2c-420c-bc1d-57015056bd24a";
 
-let nomorSoalSiswa = 1; // Mulai dari nomor soal yang diinginkan
+let nomorSoalSiswa = 21; // Mulai dari nomor soal yang diinginkan
 
 async function ambilSoal() {
     try {
@@ -16,22 +16,24 @@ async function ambilSoal() {
 
         if (response.ok) {
             const data = await response.json();
-            // console.log("Data yang diterima dari API:", JSON.stringify(data, null, 2));
 
             if (data.meta && data.meta.code === 200 && Array.isArray(data.data)) {
                 const soalDanJawaban = [];
 
                 for (const item of data.data) {
                     const opsiJawaban = item.opsi.opsi;
-                    if (item.tipe_soal === "PBM" || item.tipe_soal === "ESSAY" || item.tipe_soal === "PBT") {
-                        console.log(`Melewati soal no ${item.nomor_soal} dengan tipe ${item.tipe_soal}`);
+                    console.log(`Memproses soal no ${item.nomor_soal} dengan tipe ${item.tipe_soal}`);
+                    if (item.tipe_soal === "PBM" || item.tipe_soal === "ESSAY" || item.tipe_soal === "PBT" || item.tipe_soal === "PBK") {
                         continue;
                     }
-                    soalDanJawaban.push({
-                        id_soal: item.id_soal,
-                        nomor_soal: item.nomor_soal,
-                        jawaban: cariJawabanBenar(opsiJawaban)
-                    });
+
+                    if (item.tipe_soal === "PGB") {
+                        soalDanJawaban.push({
+                            id_soal: item.id_soal,
+                            nomor_soal: item.nomor_soal,
+                            jawaban: cariJawabanBenar(opsiJawaban)
+                        });
+                    }
                 }
 
                 return soalDanJawaban;
@@ -67,8 +69,8 @@ async function kirimJawaban(jawaban, nomorSoal, soalId) {
     const data = {
         no_register: "249985836960",
         tahun_ajaran: "2024/2025",
-        kode_paket: "PASKOD-01588",
-        id_kelompok_ujian: 32,
+        kode_paket: "PASKOD-01596",
+        id_kelompok_ujian: 48,
         id_soal: soalId,
         nomor_soal_siswa: nomorSoal,
         tipe_soal: "PGB",
