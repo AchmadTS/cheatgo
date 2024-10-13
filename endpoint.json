@@ -9,7 +9,6 @@
     }
   },
 
-
   "buku_sakti": {
     "url": "https://api.ganeshaoperationexpert.com/buku-sakti/mobile/v2/soal/bundel/114588/04.21",
     "http-method": "GET",
@@ -31,7 +30,6 @@
     }
   },
 
-
   "soal_koding": {
     "url": "https://api.ganeshaoperationexpert.com/buku-sakti/mobile/v2/soal/bundel/116840",
     "http-method": "GET",
@@ -49,6 +47,28 @@
         "tipe_soal": "PGB",
         "jawaban_siswa": "jawaban (VARIABEL)",
         "is_ragu": false
+      }
+    }
+  },
+
+  "empati_wajib": {
+    "url": "https://api.ganeshaoperationexpert.com/buku-sakti/mobile/v2/soal/paket/EMWA-06548/1",
+    "http-method": "GET",
+
+    "save-soal": {
+      "url": "https://api.ganeshaoperationexpert.com/buku-sakti/mobile/v2/simpan-jawaban-bundel/emwa",
+      "http-method": "POST",
+      "required": {
+        "no_register": "249985836960",
+        "tahun_ajaran": "2024/2025",
+        "kode_paket": "EMWA-06560",
+        "id_kelompok_ujian": 124,
+        "id_soal": "soalId (VARIABEL)",
+        "nomor_soal_siswa": "nomorSoal (VARIABEL)",
+        "tipe_soal": "PGB",
+        "jawaban_siswa": "jawaban (VARIABEL)",
+        "is_ragu": false,
+        "urutan": 1
       }
     }
   }
