@@ -1,5 +1,5 @@
 const apiJawabanUrl = "https://api.ganeshaoperationexpert.com/buku-sakti/mobile/v2/simpan-jawaban-bundel/lateks";
-const apiSoalUrl = "https://api.ganeshaoperationexpert.com/buku-sakti/mobile/v2/soal/bundel/114667/10.14.09.02";
+const apiSoalUrl = "https://api.ganeshaoperationexpert.com/buku-sakti/mobile/v2/soal/bundel/114588/04.12.08";
 
 const apiKey = "8771a125-eb2c-420c-bc1d-57015056bd24a";
 
@@ -62,10 +62,10 @@ function cariJawabanBenar(opsiJawaban) {
 
 async function kirimJawaban(jawaban, nomorSoal, soalId) {
     const data = {
-        no_register: "249985836960",
+        no_register: "050820011701",
         tahun_ajaran: "2024/2025",
-        kode_paket: "LATEKS-00906",
-        id_kelompok_ujian: 51,
+        kode_paket: "LATEKS-00905",
+        id_kelompok_ujian: 36,
         id_soal: soalId,
         nomor_soal_siswa: nomorSoal,
         tipe_soal: "PGB",
