@@ -71,5 +71,16 @@
         "urutan": 1
       }
     }
+  },
+
+  "racing": {
+    "url": "https://api.ganeshaoperationexpert.com/racing/mobile/v1/racing-mobile/soal",
+    "http-method": "POST",
+
+    "required": {
+      "kode_paket": "RAC-05146",
+      "urutan": 1,
+      "no_register": "060802011601"
+    }
   }
 }
