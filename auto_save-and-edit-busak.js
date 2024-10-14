@@ -3,7 +3,7 @@ const apiJawabanUrl = "https://api.ganeshaoperationexpert.com/buku-sakti/mobile/
 const apiSubmitUrl = "https://api.ganeshaoperationexpert.com/buku-sakti/mobile/v2/olah-data-jawaban-bundel-baru/lateks";
 
 const apiKey = "8771a125-eb2c-420c-bc1d-57015056bd24a";
-let nomorSoalSiswa = 1; // Nomor soal siswa yang dimulai
+let nomorSoalSiswa = 1;
 
 async function ambilSoal() {
     try {
