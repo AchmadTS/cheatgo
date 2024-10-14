@@ -1,4 +1,4 @@
-const apiSoalUrl = "https://api.ganeshaoperationexpert.com/buku-sakti/mobile/v2/soal/bundel/114674/08.04.01.02";
+const apiSoalUrl = "https://api.ganeshaoperationexpert.com/buku-sakti/mobile/v2/soal/bundel/114679/09.05.01";
 const apiJawabanUrl = "https://api.ganeshaoperationexpert.com/buku-sakti/mobile/v2/simpan-jawaban-bundel/lateks";
 const apiSubmitUrl = "https://api.ganeshaoperationexpert.com/buku-sakti/mobile/v2/olah-data-jawaban-bundel-baru/lateks";
 
@@ -69,8 +69,8 @@ async function kirimJawaban(jawaban, nomorSoal, soalId) {
     const data = {
         no_register: "249985836960",
         tahun_ajaran: "2024/2025",
-        kode_paket: "LATEKS-00907",
-        id_kelompok_ujian: 48,
+        kode_paket: "LATEKS-00908",
+        id_kelompok_ujian: 50,
         id_soal: soalId,
         nomor_soal_siswa: nomorSoal,
         tipe_soal: "PGB",
@@ -119,7 +119,7 @@ async function submitJawaban(soalDanJawaban) {
         no_register: "249985836960",
         tahun_ajaran: "2024/2025",
         nama_jenis_produk: "e-Latihan Ekstra",
-        kode_paket: "LATEKS-00907",
+        kode_paket: "LATEKS-00908",
         tingkat_kelas: 12,
         list_id_soal: soalDanJawaban.map(soal => soal.id_soal),
         nama_lengkap: "ACHMAD TIRTO SUDIRO",
@@ -127,8 +127,8 @@ async function submitJawaban(soalDanJawaban) {
         id_gedung: 116,
         id_sekolah_kelas: 41,
         id_bundling: 1337054,
-        kode_bab: "08.04.01.02",
-        id_bundel: 114674
+        kode_bab: "09.05.01",
+        id_bundel: 114679
     };
 
     try {
