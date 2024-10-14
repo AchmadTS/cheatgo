@@ -27,6 +27,26 @@
         "jawaban_siswa": "jawaban (VARIABEL)",
         "is_ragu": false
       }
+    },
+
+    "auto-save-soal": {
+      "url": "https://api.ganeshaoperationexpert.com/buku-sakti/mobile/v2/olah-data-jawaban-bundel-baru/lateks",
+      "http-method": "POST",
+      "required": {
+        "no_register": "249985836960",
+        "tahun_ajaran": "2024/2025",
+        "nama_jenis_produk": "e-Latihan Ekstra",
+        "kode_paket": "LATEKS-00906", "comments":"Kode paket berbeda tiap paket",
+        "tingkat_kelas": 12,
+        "list_id_soal": [279966, 280322], "comments":"ID tiap soal berbeda",
+        "nama_lengkap": "ACHMAD TIRTO SUDIRO",
+        "id_kota": 30,
+        "id_gedung": 116,
+        "id_sekolah_kelas": 41,
+        "id_bundling": 1337054, "comments":"TETAP",
+        "kode_bab": "10.12.03 (berbeda untuk setiap bab)",
+        "id_bundel": 114667, "comments":"ID bundel tiap soal berbeda"
+      }
     }
   },
 
