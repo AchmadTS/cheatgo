@@ -29,7 +29,7 @@
       }
     },
 
-    "auto-save-soal": {
+    "auto-save-soal--and--edit-jawaban": {
       "url": "https://api.ganeshaoperationexpert.com/buku-sakti/mobile/v2/olah-data-jawaban-bundel-baru/lateks",
       "http-method": "POST",
       "required": {
