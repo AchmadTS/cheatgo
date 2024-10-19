@@ -36,16 +36,20 @@
         "no_register": "249985836960",
         "tahun_ajaran": "2024/2025",
         "nama_jenis_produk": "e-Latihan Ekstra",
-        "kode_paket": "LATEKS-00906", "comments":"Kode paket berbeda tiap paket",
+        "kode_paket": "LATEKS-00906",
+        "comments": "Kode paket berbeda tiap paket",
         "tingkat_kelas": 12,
-        "list_id_soal": [279966, 280322], "comments":"ID tiap soal berbeda",
+        "list_id_soal": [279966, 280322],
+        "comments": "ID tiap soal berbeda",
         "nama_lengkap": "ACHMAD TIRTO SUDIRO",
         "id_kota": 30,
         "id_gedung": 116,
         "id_sekolah_kelas": 41,
-        "id_bundling": 1337054, "comments":"TETAP",
+        "id_bundling": 1337054,
+        "comments": "TETAP",
         "kode_bab": "10.12.03 (berbeda untuk setiap bab)",
-        "id_bundel": 114667, "comments":"ID bundel tiap soal berbeda"
+        "id_bundel": 114667,
+        "comments": "ID bundel tiap soal berbeda"
       }
     }
   },
@@ -67,6 +71,26 @@
         "tipe_soal": "PGB",
         "jawaban_siswa": "jawaban (VARIABEL)",
         "is_ragu": false
+      }
+    },
+
+    "auto-save-soal--and--edit-jawaban": {
+      "url": "https://api.ganeshaoperationexpert.com/buku-sakti/mobile/v2/olah-data-jawaban-bundel-baru/soal-koding",
+      "http-method": "POST",
+      "required": {
+        "no_register": "249985836960",
+        "tahun_ajaran": "2024/2025",
+        "nama_jenis_produk": "e-Paket Soal Koding",
+        "kode_paket": "PASKOD-01602",
+        "tingkat_kelas": 12,
+        "list_id_soal": "soalDanJawaban.map(soal => soal.id_soal)  (VARIABEL)",
+        "nama_lengkap": "ACHMAD TIRTO SUDIRO",
+        "id_kota": 30,
+        "id_gedung": 116,
+        "id_sekolah_kelas": 41,
+        "id_bundling": 1337054,
+        "kode_bab": null,
+        "id_bundel": 117119
       }
     }
   },
@@ -101,6 +125,47 @@
       "kode_paket": "RAC-05146",
       "urutan": 1,
       "no_register": "060802011601"
+    }
+  },
+
+  "soal_referensi": {
+    "url": "https://api.ganeshaoperationexpert.com/buku-sakti/mobile/v2/soal/bundel/126932/01.27.05",
+    "http-method": "GET",
+
+    "save-soal": {
+      "url": "https://api.ganeshaoperationexpert.com/buku-sakti/mobile/v2/simpan-jawaban-bundel/soal-referensi",
+      "http-method": "POST",
+      "required": {
+        "no_register": "249985836960",
+        "tahun_ajaran": "2024/2025",
+        "kode_paket": "REF-04759",
+        "id_kelompok_ujian": 124,
+        "id_soal": "soalId (VARIABEL)",
+        "nomor_soal_siswa": "nomorSoal (VARIABEL)",
+        "tipe_soal": "PGB",
+        "jawaban_siswa": "jawaban (VARIABEL)",
+        "is_ragu": false
+      }
+    },
+
+    "auto-save-soal--and--edit-jawaban": {
+      "url": "https://api.ganeshaoperationexpert.com/buku-sakti/mobile/v2/olah-data-jawaban-bundel-baru/soal-referensi",
+      "http-method": "POST",
+      "required": {
+        "no_register": "249985836960",
+        "tahun_ajaran": "2024/2025",
+        "nama_jenis_produk": "e-SoRef",
+        "kode_paket": "REF-04759",
+        "tingkat_kelas": 12,
+        "list_id_soal": "soalDanJawaban.map(soal => soal.id_soal)  (VARIABEL)",
+        "nama_lengkap": "ACHMAD TIRTO SUDIRO",
+        "id_kota": 30,
+        "id_gedung": 116,
+        "id_sekolah_kelas": 41,
+        "id_bundling": 1337054,
+        "kode_bab": "01.27.05",
+        "id_bundel": 126932
+      }
     }
   }
 }
