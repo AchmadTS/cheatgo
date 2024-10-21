@@ -114,6 +114,24 @@
         "is_ragu": false,
         "urutan": 1
       }
+    },
+
+    "auto-save-soal--and--edit-jawaban": {
+      "url": "https://api.ganeshaoperationexpert.com/buku-sakti/mobile/v2/olah-data-jawaban-bundel-baru/emwa",
+      "http-method": "POST",
+      "required": {
+        "no_register": "249985836960",
+        "tahun_ajaran": "2024/2025",
+        "nama_jenis_produk": "e-Empati Wajib",
+        "kode_paket": "EMWA-06560",
+        "tingkat_kelas": 12,
+        "list_id_soal": "soalDanJawaban.map(soal => soal.id_soal)  (VARIABEL)",
+        "nama_lengkap": "ACHMAD TIRTO SUDIRO",
+        "id_kota": 30,
+        "id_gedung": 116,
+        "id_sekolah_kelas": 41,
+        "id_bundling": 1337054
+      }
     }
   },
 
