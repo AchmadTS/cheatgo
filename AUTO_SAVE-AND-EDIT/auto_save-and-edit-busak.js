@@ -1,9 +1,9 @@
-const apiSoalUrl = "https://api.ganeshaoperationexpert.com/buku-sakti/mobile/v2/soal/bundel/119349";
-const apiJawabanUrl = "https://api.ganeshaoperationexpert.com/buku-sakti/mobile/v2/simpan-jawaban-bundel/soal-koding";
-const apiSubmitUrl = "https://api.ganeshaoperationexpert.com/buku-sakti/mobile/v2/olah-data-jawaban-bundel-baru/soal-koding";
+const apiSoalUrl = "https://api.ganeshaoperationexpert.com/buku-sakti/mobile/v2/soal/bundel/123835/09.19.05.05";
+const apiJawabanUrl = "https://api.ganeshaoperationexpert.com/buku-sakti/mobile/v2/simpan-jawaban-bundel/lateks";
+const apiSubmitUrl = "https://api.ganeshaoperationexpert.com/buku-sakti/mobile/v2/olah-data-jawaban-bundel-baru/lateks";
 
 const apiKey = "8771a125-eb2c-420c-bc1d-57015056bd24a";
-let nomorSoalSiswa = 1; // Nomor soal siswa yang dimulai
+let nomorSoalSiswa = 1;
 
 async function ambilSoal() {
     try {
@@ -23,7 +23,7 @@ async function ambilSoal() {
                 for (const item of data.data) {
                     const opsiJawaban = item.opsi.opsi;
                     if (item.tipe_soal === "PBM" || item.tipe_soal === "ESSAY" || item.tipe_soal === "PBT" || item.tipe_soal === "PBK") {
-                        // console.log(`Melewati soal no ${item.nomor_soal} dengan tipe ${item.tipe_soal}`);
+                        console.log(`Melewati soal no ${item.nomor_soal} dengan tipe ${item.tipe_soal}`);
                         continue;
                     }
 
@@ -67,10 +67,10 @@ function cariJawabanBenar(opsiJawaban) {
 
 async function kirimJawaban(jawaban, nomorSoal, soalId) {
     const data = {
-        no_register: "249985836960",
+        no_register: "050820011701",
         tahun_ajaran: "2024/2025",
-        kode_paket: "PASKOD-01604",
-        id_kelompok_ujian: 122,
+        kode_paket: "LATEKS-00908",
+        id_kelompok_ujian: 50,
         id_soal: soalId,
         nomor_soal_siswa: nomorSoal,
         tipe_soal: "PGB",
@@ -116,19 +116,19 @@ async function kirimSemuaJawaban() {
 
 async function submitJawaban(soalDanJawaban) {
     const data = {
-        no_register: "249985836960",
+        no_register: "050820011701",
         tahun_ajaran: "2024/2025",
-        nama_jenis_produk: "e-Paket Soal Koding",
-        kode_paket: "PASKOD-01604",
+        nama_jenis_produk: "e-Latihan Ekstra",
+        kode_paket: "LATEKS-00908",
         tingkat_kelas: 12,
         list_id_soal: soalDanJawaban.map(soal => soal.id_soal),
-        nama_lengkap: "ACHMAD TIRTO SUDIRO",
+        nama_lengkap: "ANNISA",
         id_kota: 30,
         id_gedung: 116,
         id_sekolah_kelas: 41,
         id_bundling: 1337054,
-        kode_bab: null,
-        id_bundel: 119349
+        kode_bab: "09.19.05.05",
+        id_bundel: 123835
     };
 
     try {

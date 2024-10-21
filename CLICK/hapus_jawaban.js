@@ -41,7 +41,7 @@ async function ambilSoal() {
 
 async function hapusJawaban(nomorSoal, soalId, tipeSoal) {
     const data = {
-        no_register: "249985836960",
+        no_register: "071206011601",
         tahun_ajaran: "2024/2025",
         kode_paket: "LATEKS-00914",
         id_kelompok_ujian: 109,

@@ -1,8 +1,9 @@
-const apiJawabanUrl = "https://api.ganeshaoperationexpert.com/buku-sakti/mobile/v2/simpan-jawaban-bundel/soal-koding";
-const apiSoalUrl = "https://api.ganeshaoperationexpert.com/buku-sakti/mobile/v2/soal/bundel/116357";
+const apiJawabanUrl = "https://api.ganeshaoperationexpert.com/buku-sakti/mobile/v2/simpan-jawaban-bundel/lateks";
+const apiSoalUrl = "https://api.ganeshaoperationexpert.com/buku-sakti/mobile/v2/soal/bundel/114576/03.20.11";
+
 const apiKey = "8771a125-eb2c-420c-bc1d-57015056bd24a";
 
-let nomorSoalSiswa = 21; // Mulai dari nomor soal yang diinginkan
+let nomorSoalSiswa = 1; // Mulai dari nomor soal yang diinginkan
 
 async function ambilSoal() {
     try {
@@ -16,14 +17,15 @@ async function ambilSoal() {
 
         if (response.ok) {
             const data = await response.json();
+            // console.log("Data yang diterima dari API:", JSON.stringify(data, null, 2));
 
             if (data.meta && data.meta.code === 200 && Array.isArray(data.data)) {
                 const soalDanJawaban = [];
 
                 for (const item of data.data) {
                     const opsiJawaban = item.opsi.opsi;
-                    console.log(`Memproses soal no ${item.nomor_soal} dengan tipe ${item.tipe_soal}`);
                     if (item.tipe_soal === "PBM" || item.tipe_soal === "ESSAY" || item.tipe_soal === "PBT" || item.tipe_soal === "PBK") {
+                        console.log(`Melewati soal no ${item.nomor_soal} dengan tipe ${item.tipe_soal}`);
                         continue;
                     }
 
@@ -67,10 +69,10 @@ function cariJawabanBenar(opsiJawaban) {
 
 async function kirimJawaban(jawaban, nomorSoal, soalId) {
     const data = {
-        no_register: "249985836960",
+        no_register: "050820011701",
         tahun_ajaran: "2024/2025",
-        kode_paket: "PASKOD-01596",
-        id_kelompok_ujian: 48,
+        kode_paket: "LATEKS-00904",
+        id_kelompok_ujian: 50,
         id_soal: soalId,
         nomor_soal_siswa: nomorSoal,
         tipe_soal: "PGB",
@@ -107,11 +109,8 @@ async function kirimSemuaJawaban() {
     }
 
     for (const soal of soalDanJawaban) {
-        if (soal.jawaban) {
-            console.log(`Mengirim jawaban untuk soal no ${soal.nomor_soal} dengan nomor soal siswa ${nomorSoalSiswa}`);
-            await kirimJawaban(soal.jawaban, nomorSoalSiswa, soal.id_soal);
-            nomorSoalSiswa++;
-        }
+        await kirimJawaban(soal.jawaban, nomorSoalSiswa, soal.id_soal);
+        nomorSoalSiswa++;
     }
 }
 
