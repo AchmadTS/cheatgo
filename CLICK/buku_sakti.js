@@ -1,9 +1,9 @@
 const apiJawabanUrl = "https://api.ganeshaoperationexpert.com/buku-sakti/mobile/v2/simpan-jawaban-bundel/lateks";
-const apiSoalUrl = "https://api.ganeshaoperationexpert.com/buku-sakti/mobile/v2/soal/bundel/114576/03.20.11";
+const apiSoalUrl = "https://api.ganeshaoperationexpert.com/buku-sakti/mobile/v2/soal/bundel/114674/08.20.02";
 
-const apiKey = "8771a125-eb2c-420c-bc1d-57015056bd24a";
+const apiKey = "fb2005b9-131f-4ed7-b26b-5650e45382db";
 
-let nomorSoalSiswa = 1; // Mulai dari nomor soal yang diinginkan
+let nomorSoalSiswa = 1;
 
 async function ambilSoal() {
     try {
@@ -71,8 +71,8 @@ async function kirimJawaban(jawaban, nomorSoal, soalId) {
     const data = {
         no_register: "050820011701",
         tahun_ajaran: "2024/2025",
-        kode_paket: "LATEKS-00904",
-        id_kelompok_ujian: 50,
+        kode_paket: "LATEKS-00907",
+        id_kelompok_ujian: 48,
         id_soal: soalId,
         nomor_soal_siswa: nomorSoal,
         tipe_soal: "PGB",
